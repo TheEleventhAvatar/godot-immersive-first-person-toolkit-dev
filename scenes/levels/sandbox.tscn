@@ -1,0 +1,293 @@
+[gd_scene load_steps=31 format=3 uid="uid://dwtdvho0lb036"]
+
+[ext_resource type="PackedScene" uid="uid://dfhayg443su8j" path="res://scenes/player/player.tscn" id="1_ea3gy"]
+[ext_resource type="Texture2D" uid="uid://bkeljb7gvb7b" path="res://assets/textures/PrototypeTextures/Dark/texture_07.png" id="1_qm7gn"]
+[ext_resource type="Texture2D" uid="uid://3ovke2denxfp" path="res://assets/textures/PrototypeTextures/Dark/texture_13.png" id="2_ea3gy"]
+[ext_resource type="Texture2D" uid="uid://irpjfw3lfwx2" path="res://assets/textures/PrototypeTextures/Green/texture_01.png" id="3_harsw"]
+[ext_resource type="Texture2D" uid="uid://uvpihaf1suhp" path="res://assets/textures/PrototypeTextures/Red/texture_01.png" id="4_uq7s3"]
+[ext_resource type="Texture2D" uid="uid://cwuy6unywai4s" path="res://assets/textures/PrototypeTextures/Green/texture_05.png" id="5_fer5g"]
+[ext_resource type="Texture2D" uid="uid://c255qg6gtvrit" path="res://assets/textures/PrototypeTextures/Red/texture_05.png" id="6_swuqm"]
+[ext_resource type="Texture2D" uid="uid://c7s7o5qbtvvd6" path="res://assets/textures/PrototypeTextures/Blue/texture_09.png" id="8_harsw"]
+[ext_resource type="Texture2D" uid="uid://ikxlhappb4h6" path="res://assets/textures/PrototypeTextures/Light/texture_08.png" id="9_fer5g"]
+[ext_resource type="Texture2D" uid="uid://b5wre0fseocvn" path="res://assets/textures/PrototypeTextures/Blue/texture_05.png" id="9_uq7s3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w3ud1"]
+sky_top_color = Color(0.32202908, 0.57793653, 0.9353185, 1)
+sky_horizon_color = Color(0.42348778, 0.5355931, 0.67004246, 1)
+ground_bottom_color = Color(0.23989075, 0.32561463, 0.42565084, 1)
+ground_horizon_color = Color(0.42352942, 0.5372549, 0.67058825, 1)
+
+[sub_resource type="Sky" id="Sky_skuj3"]
+sky_material = SubResource("ProceduralSkyMaterial_w3ud1")
+
+[sub_resource type="Environment" id="Environment_cbuer"]
+background_mode = 2
+sky = SubResource("Sky_skuj3")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ms66v"]
+albedo_texture = ExtResource("1_qm7gn")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejkfy"]
+albedo_texture = ExtResource("2_ea3gy")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uq7s3"]
+albedo_texture = ExtResource("8_harsw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mioch"]
+albedo_texture = ExtResource("3_harsw")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6xkf"]
+albedo_texture = ExtResource("4_uq7s3")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mrfur"]
+albedo_texture = ExtResource("4_uq7s3")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4liik"]
+albedo_texture = ExtResource("4_uq7s3")
+uv1_triplanar = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_et3pb"]
+left_to_right = 1.0
+size = Vector3(4, 2, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nw5b"]
+albedo_texture = ExtResource("5_fer5g")
+uv1_triplanar = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_1g8a3"]
+left_to_right = 1.0
+size = Vector3(4, 3, 4)
+
+[sub_resource type="PrismMesh" id="PrismMesh_biqk5"]
+left_to_right = 1.0
+size = Vector3(4, 4, 4)
+
+[sub_resource type="PrismMesh" id="PrismMesh_glq4r"]
+left_to_right = 1.0
+size = Vector3(4, 5, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fp78h"]
+albedo_texture = ExtResource("6_swuqm")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fer5g"]
+albedo_color = Color(0, 0.485579, 9.62615e-08, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swuqm"]
+albedo_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3ud1"]
+albedo_color = Color(0.5489626, 0.5489626, 0.54896253, 1)
+albedo_texture = ExtResource("9_fer5g")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skuj3"]
+albedo_texture = ExtResource("9_uq7s3")
+uv1_triplanar = true
+
+[node name="Sandbox" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_ea3gy")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cbuer")
+
+[node name="StartingArea" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="StartingArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+use_collision = true
+size = Vector3(40, 1, 24)
+material = SubResource("StandardMaterial3D_ms66v")
+
+[node name="Wall" type="CSGBox3D" parent="StartingArea"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 2.4942286, 0)
+use_collision = true
+size = Vector3(1, 5, 24)
+material = SubResource("StandardMaterial3D_ejkfy")
+
+[node name="StutterCheck" type="CSGBox3D" parent="StartingArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
+material = SubResource("StandardMaterial3D_uq7s3")
+
+[node name="CrouchTesting" type="Node3D" parent="StartingArea"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.048456, 2.1, 8.499998)
+
+[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37849617, 1.9151444, 1.7554235)
+pixel_size = 0.01
+text = "CROUCH TESTING"
+
+[node name="CrouchCheck1" type="CSGBox3D" parent="StartingArea/CrouchTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5484564, 0, -2.861023e-06)
+use_collision = true
+size = Vector3(5, 1, 2)
+material = SubResource("StandardMaterial3D_mioch")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting/CrouchCheck1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0219455)
+text = "1.1m Gap"
+
+[node name="CrouchCheck2" type="CSGBox3D" parent="StartingArea/CrouchTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4515438, -0.099999905, -1.9073486e-06)
+use_collision = true
+size = Vector3(5, 1, 2)
+material = SubResource("StandardMaterial3D_n6xkf")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting/CrouchCheck2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0219455)
+text = "1.0m Gap"
+
+[node name="JumpTesting" type="Node3D" parent="StartingArea"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.0212364, 1, 9.5)
+
+[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37849545, 2.9151444, 2.755424)
+pixel_size = 0.01
+text = "JUMP TESTING"
+
+[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0000002, 0, 1)
+use_collision = true
+size = Vector3(2, 1, 2)
+material = SubResource("StandardMaterial3D_mioch")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting/JumpCheck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0219455)
+text = "1.0m"
+
+[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting/JumpCheck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0.5, -2)
+use_collision = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_mioch")
+
+[node name="JumpCheck2" type="CSGBox3D" parent="StartingArea/JumpTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9999995, 0.100000024, 1)
+use_collision = true
+size = Vector3(2, 1.2, 2)
+material = SubResource("StandardMaterial3D_mrfur")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting/JumpCheck2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.100000024, 1.021945)
+text = "1.2m"
+
+[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting/JumpCheck2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.505, -2)
+use_collision = true
+size = Vector3(2, 2.2, 2)
+material = SubResource("StandardMaterial3D_4liik")
+
+[node name="InclineTesting" type="Node3D" parent="StartingArea"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13, 2.5, 9.5)
+
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting"]
+transform = Transform3D(-1.5893253e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, -1.5893253e-08, -2.6215081, 1.7343774, -0.2445755)
+pixel_size = 0.01
+text = "INCLINE TESTING"
+
+[node name="AngleCheck" type="CSGMesh3D" parent="StartingArea/InclineTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, -1, -6.0000005)
+use_collision = true
+mesh = SubResource("PrismMesh_et3pb")
+material = SubResource("StandardMaterial3D_0nw5b")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 0)
+text = "≈ 26.6°"
+
+[node name="AngleCheck2" type="CSGMesh3D" parent="StartingArea/InclineTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2)
+use_collision = true
+mesh = SubResource("PrismMesh_1g8a3")
+material = SubResource("StandardMaterial3D_0nw5b")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck2"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.0000005, -0.5, 0)
+text = "≈ 36.9°"
+
+[node name="AngleCheck3" type="CSGMesh3D" parent="StartingArea/InclineTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+use_collision = true
+mesh = SubResource("PrismMesh_biqk5")
+material = SubResource("StandardMaterial3D_0nw5b")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck3"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9999986, -1, 0.021945953)
+text = "≈ 45.0°"
+
+[node name="AngleCheck4" type="CSGMesh3D" parent="StartingArea/InclineTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 6)
+use_collision = true
+mesh = SubResource("PrismMesh_glq4r")
+material = SubResource("StandardMaterial3D_fp78h")
+
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck4"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9999986, -1.5, 0.021945953)
+text = "≈ 51.34°"
+
+[node name="FootstepTesting" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -19.5)
+
+[node name="Label3D" type="Label3D" parent="FootstepTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.6820898, 5)
+pixel_size = 0.01
+text = "FOOTSTEP TESTING"
+
+[node name="Floor" type="CSGBox3D" parent="FootstepTesting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -0.5)
+use_collision = true
+size = Vector3(16, 1, 16)
+material = SubResource("StandardMaterial3D_ms66v")
+
+[node name="Grass" type="CSGBox3D" parent="FootstepTesting" groups=["Grass"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 0)
+use_collision = true
+size = Vector3(2, 1, 10)
+material = SubResource("StandardMaterial3D_fer5g")
+
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Grass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
+text = "GRASS"
+
+[node name="Snow" type="CSGBox3D" parent="FootstepTesting" groups=["Snow"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 0)
+use_collision = true
+size = Vector3(2, 1, 10)
+material = SubResource("StandardMaterial3D_swuqm")
+
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Snow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
+text = "SNOW"
+
+[node name="Concrete" type="CSGBox3D" parent="FootstepTesting" groups=["Concrete"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 0)
+use_collision = true
+size = Vector3(2, 1, 10)
+material = SubResource("StandardMaterial3D_w3ud1")
+
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Concrete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
+text = "CONCRETE"
+
+[node name="Carpet" type="CSGBox3D" parent="FootstepTesting" groups=["Carpet"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.05, 0)
+use_collision = true
+size = Vector3(2, 1, 10)
+material = SubResource("StandardMaterial3D_skuj3")
+
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Carpet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
+text = "CARPET
+"

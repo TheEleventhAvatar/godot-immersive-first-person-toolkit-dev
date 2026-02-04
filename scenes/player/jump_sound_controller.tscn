@@ -1,0 +1,14 @@
+[gd_scene load_steps=9 format=3 uid="uid://bqtcfq65yc8h6"]
+
+[ext_resource type="Script" uid="uid://daiyc8ybpx2os" path="res://scripts/controllers/jump_sound_controller.gd" id="1_w2uui"]
+[ext_resource type="AudioStream" uid="uid://dqfmc53v45eya" path="res://assets/audio/sfx/Jump/jump001.ogg" id="2_d0rjb"]
+[ext_resource type="AudioStream" uid="uid://bjqn386ldu1f4" path="res://assets/audio/sfx/Jump/jump002.ogg" id="3_h37lw"]
+[ext_resource type="AudioStream" uid="uid://w7p8x6osdw2d" path="res://assets/audio/sfx/Jump/jump003.ogg" id="4_rpyfa"]
+[ext_resource type="AudioStream" uid="uid://buiwhf6bnpat5" path="res://assets/audio/sfx/Jump/jump004.ogg" id="5_wbb6r"]
+[ext_resource type="AudioStream" uid="uid://y3ttvii3giec" path="res://assets/audio/sfx/Jump/jump005.ogg" id="6_g5xcl"]
+[ext_resource type="AudioStream" uid="uid://6e1xtj2uuetm" path="res://assets/audio/sfx/Jump/jump006.ogg" id="7_8qhya"]
+[ext_resource type="AudioStream" uid="uid://bqlk4573f5htx" path="res://assets/audio/sfx/Jump/jump007.ogg" id="8_27wiy"]
+
+[node name="JumpSoundController" type="Node3D"]
+script = ExtResource("1_w2uui")
+jump_sounds = Array[AudioStream]([ExtResource("2_d0rjb"), ExtResource("3_h37lw"), ExtResource("4_rpyfa"), ExtResource("5_wbb6r"), ExtResource("6_g5xcl"), ExtResource("7_8qhya"), ExtResource("8_27wiy")])

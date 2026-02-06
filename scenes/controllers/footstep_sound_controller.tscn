@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://rsdj7who81f5"]
+
+[ext_resource type="Script" uid="uid://cpm1yofmr6rea" path="res://scripts/controllers/footstep_sound_controller.gd" id="1_0hc41"]
+[ext_resource type="AudioStream" uid="uid://bbv76uecqtgn0" path="res://assets/audio/sfx/Footsteps/footstep_carpet_000.ogg" id="2_cmad3"]
+[ext_resource type="AudioStream" uid="uid://d3khs4uy0hswr" path="res://assets/audio/sfx/Footsteps/footstep_carpet_001.ogg" id="3_qbwl7"]
+[ext_resource type="AudioStream" uid="uid://cvqtn2e3nsld3" path="res://assets/audio/sfx/Footsteps/footstep_carpet_002.ogg" id="4_2q7ka"]
+[ext_resource type="AudioStream" uid="uid://450nhobjnonf" path="res://assets/audio/sfx/Footsteps/footstep_carpet_003.ogg" id="5_62doy"]
+[ext_resource type="AudioStream" uid="uid://cd74xcblqm2uu" path="res://assets/audio/sfx/Footsteps/footstep_carpet_004.ogg" id="6_k7avt"]
+[ext_resource type="AudioStream" uid="uid://bx07s3iq8mdfo" path="res://assets/audio/sfx/Footsteps/footstep_concrete_000.ogg" id="7_tuj8e"]
+[ext_resource type="AudioStream" uid="uid://cy6234osdymlm" path="res://assets/audio/sfx/Footsteps/footstep_concrete_001.ogg" id="8_5njy2"]
+[ext_resource type="AudioStream" uid="uid://bgabqjmwhptxg" path="res://assets/audio/sfx/Footsteps/footstep_concrete_002.ogg" id="9_grwv2"]
+[ext_resource type="AudioStream" uid="uid://dfqwcoj3est4v" path="res://assets/audio/sfx/Footsteps/footstep_concrete_003.ogg" id="10_girxk"]
+[ext_resource type="AudioStream" uid="uid://bnnsmwfep3481" path="res://assets/audio/sfx/Footsteps/footstep_concrete_004.ogg" id="11_maxii"]
+[ext_resource type="AudioStream" uid="uid://cqj65ghnkmmou" path="res://assets/audio/sfx/Footsteps/footstep_grass_000.ogg" id="12_mqm13"]
+[ext_resource type="AudioStream" uid="uid://bjvr3ydqovgcd" path="res://assets/audio/sfx/Footsteps/footstep_grass_001.ogg" id="13_mlngv"]
+[ext_resource type="AudioStream" uid="uid://gvi0y53k4f1j" path="res://assets/audio/sfx/Footsteps/footstep_grass_002.ogg" id="14_acewf"]
+[ext_resource type="AudioStream" uid="uid://gtcsldaedurv" path="res://assets/audio/sfx/Footsteps/footstep_grass_003.ogg" id="15_pnjnh"]
+[ext_resource type="AudioStream" uid="uid://dch75qq11o8b2" path="res://assets/audio/sfx/Footsteps/footstep_grass_004.ogg" id="16_giuu7"]
+[ext_resource type="AudioStream" uid="uid://dcmn664ffr3ve" path="res://assets/audio/sfx/Footsteps/footstep_snow_000.ogg" id="17_3dgp3"]
+[ext_resource type="AudioStream" uid="uid://x77xjri8jaxt" path="res://assets/audio/sfx/Footsteps/footstep_snow_001.ogg" id="18_u2agm"]
+[ext_resource type="AudioStream" uid="uid://dyubmx6lyrck1" path="res://assets/audio/sfx/Footsteps/footstep_snow_002.ogg" id="19_jlojb"]
+[ext_resource type="AudioStream" uid="uid://cncnbfia7bk1" path="res://assets/audio/sfx/Footsteps/footstep_snow_003.ogg" id="20_507xb"]
+[ext_resource type="AudioStream" uid="uid://blb0vw4w6k600" path="res://assets/audio/sfx/Footsteps/footstep_snow_004.ogg" id="21_m1gpl"]
+[ext_resource type="AudioStream" uid="uid://cet76kt30y3u" path="res://assets/audio/sfx/Footsteps/footstep_wood_000.ogg" id="22_2l0ge"]
+[ext_resource type="AudioStream" uid="uid://bbpirxhxc1aie" path="res://assets/audio/sfx/Footsteps/footstep_wood_001.ogg" id="23_rj35k"]
+[ext_resource type="AudioStream" uid="uid://dka1a1bijin36" path="res://assets/audio/sfx/Footsteps/footstep_wood_002.ogg" id="24_kf2ik"]
+[ext_resource type="AudioStream" uid="uid://cjdrpkeixg3oi" path="res://assets/audio/sfx/Footsteps/footstep_wood_003.ogg" id="25_riign"]
+[ext_resource type="AudioStream" uid="uid://b2x50dff1ub8c" path="res://assets/audio/sfx/Footsteps/footstep_wood_004.ogg" id="26_r8n0r"]
+
+[node name="FootstepSoundController" type="Node3D" unique_id=1784788378]
+script = ExtResource("1_0hc41")
+carpet_sounds = Array[AudioStream]([ExtResource("2_cmad3"), ExtResource("3_qbwl7"), ExtResource("4_2q7ka"), ExtResource("5_62doy"), ExtResource("6_k7avt")])
+concrete_sounds = Array[AudioStream]([ExtResource("7_tuj8e"), ExtResource("8_5njy2"), ExtResource("9_grwv2"), ExtResource("10_girxk"), ExtResource("11_maxii")])
+grass_sounds = Array[AudioStream]([ExtResource("12_mqm13"), ExtResource("13_mlngv"), ExtResource("14_acewf"), ExtResource("15_pnjnh"), ExtResource("16_giuu7")])
+snow_sounds = Array[AudioStream]([ExtResource("17_3dgp3"), ExtResource("18_u2agm"), ExtResource("19_jlojb"), ExtResource("20_507xb"), ExtResource("21_m1gpl")])
+wood_sounds = Array[AudioStream]([ExtResource("22_2l0ge"), ExtResource("23_rj35k"), ExtResource("24_kf2ik"), ExtResource("25_riign"), ExtResource("26_r8n0r")])
+
+[node name="SurfaceDetect" type="RayCast3D" parent="." unique_id=2050877258]
+unique_name_in_owner = true

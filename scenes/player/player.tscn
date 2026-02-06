@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dfhayg443su8j"]
+[gd_scene format=3 uid="uid://dfhayg443su8j"]
 
 [ext_resource type="Script" uid="uid://do3o3p43mmka0" path="res://scripts/controllers/player_controller.gd" id="1_8afob"]
-[ext_resource type="PackedScene" uid="uid://rsdj7who81f5" path="res://scenes/controllers/footstep_controller.tscn" id="2_dovo2"]
+[ext_resource type="PackedScene" uid="uid://rsdj7who81f5" path="res://scenes/controllers/footstep_sound_controller.tscn" id="2_dovo2"]
 [ext_resource type="PackedScene" uid="uid://bqtcfq65yc8h6" path="res://scenes/player/jump_sound_controller.tscn" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://0yx5ov14tccg" path="res://scenes/controllers/interaction_controller.tscn" id="4_lvxji"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8afob"]
 radius = 0.25
@@ -15,47 +16,50 @@ radius = 0.25
 radius = 0.25
 height = 1.0
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=1337564211]
 script = ExtResource("1_8afob")
 
-[node name="StandingCollisionShape" type="CollisionShape3D" parent="."]
+[node name="StandingCollisionShape" type="CollisionShape3D" parent="." unique_id=1772064419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9995936, 0)
 shape = SubResource("CapsuleShape3D_8afob")
 
-[node name="StandupCheck" type="ShapeCast3D" parent="."]
+[node name="StandupCheck" type="ShapeCast3D" parent="." unique_id=1752839767]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("CylinderShape3D_8afob")
 
-[node name="CrouchingCollisionShape" type="CollisionShape3D" parent="."]
+[node name="CrouchingCollisionShape" type="CollisionShape3D" parent="." unique_id=1369124331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_ebec5")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=521326472]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 
-[node name="Eyes" type="Node3D" parent="Head"]
+[node name="Eyes" type="Node3D" parent="Head" unique_id=1799415242]
 unique_name_in_owner = true
 
-[node name="MainCamera" type="Camera3D" parent="Head/Eyes"]
+[node name="MainCamera" type="Camera3D" parent="Head/Eyes" unique_id=100642764]
 unique_name_in_owner = true
 cull_mask = 524285
 current = true
 fov = 90.0
 
-[node name="InteractionRaycast" type="RayCast3D" parent="Head/Eyes/MainCamera"]
+[node name="InteractionRaycast" type="RayCast3D" parent="Head/Eyes/MainCamera" unique_id=310069872]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -3)
 
-[node name="Hand" type="Marker3D" parent="Head/Eyes/MainCamera"]
+[node name="Hand" type="Marker3D" parent="Head/Eyes/MainCamera" unique_id=1332969184]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="FootstepController" parent="." instance=ExtResource("2_dovo2")]
+[node name="FootstepSoundController" parent="." unique_id=1794798686 instance=ExtResource("2_dovo2")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
-[node name="JumpSoundController" parent="." instance=ExtResource("3_gmlin")]
+[node name="JumpSoundController" parent="." unique_id=2103159509 instance=ExtResource("3_gmlin")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="InteractionController" parent="." unique_id=102984826 instance=ExtResource("4_lvxji")]
+throw_strength = 20.0

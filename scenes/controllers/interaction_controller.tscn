@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://0yx5ov14tccg"]
+
+[ext_resource type="Script" uid="uid://cyhml1xu556p1" path="res://scripts/controllers/interaction_controller.gd" id="1_p3lx6"]
+
+[node name="InteractionController" type="Node3D" unique_id=102984826]
+script = ExtResource("1_p3lx6")

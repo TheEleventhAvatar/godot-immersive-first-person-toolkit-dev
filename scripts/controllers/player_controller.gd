@@ -7,49 +7,90 @@ extends CharacterBody3D
 @onready var standing_collision_shape: CollisionShape3D = $StandingCollisionShape
 @onready var crouching_collision_shape: CollisionShape3D = $CrouchingCollisionShape
 @onready var standup_check: ShapeCast3D = $StandupCheck
-@onready var footstep_controller: Node3D = %FootstepController
+@onready var footstep_sound_controller: Node3D = %FootstepSoundController
 @onready var jump_sound_controller: Node3D = %JumpSoundController
+@onready var interaction_controller: InteractionController = $InteractionController
 #endregion
 
 #region Headbobbing
+# --- Headbob speeds which represent the frequency of the headbob (how fast it swings back and forth)
+## Headbob speed when sprinting.
 const HEAD_BOBBING_SPRINTING_SPEED: float = 22.0
+## Headbob speed when walking.
 const HEAD_BOBBING_WALKING_speed: float = 14.0
+## Headbob speed when crouching.
 const HEAD_BOBBING_CROUCHING_speed: float = 10.0
+
+# --- Headbob insensity which represents the amplitude of the headbob (how far it swings away from the center/default camera position)
+## Headbob intensity when sprinting.
 const HEAD_BOBBING_SPRINTING_INTENSITY: float = 0.2
+## Headbob intensity when walking.
 const HEAD_BOBBING_WALKING_INTENSITY: float = 0.1
+## Headbob intensity when crouching.
 const HEAD_BOBBING_CROUCHING_INTENSITY: float = 0.05
+
+## Current intensity of the headbob based on the current player state
 var head_bobbing_current_intensity: float = 0.0
+## Stores horizontal and vertical bob offsets
 var head_bobbing_vector: Vector2 = Vector2.ZERO
+##Index used for sine waves to generate smooth boobing
 var head_bobbing_index: float = 0.0
-var last_bob_position_x: float = 0.0                                            # Tracks the previous horizontal head-bob position
-var last_bob_direction: int = 0                                                 # Tracks the previous movement direction of the bob (-1 = left, +1 = right)
+## Tracks the headbob position on the previous frame
+var last_bob_position_x: float = 0.0 
+## Tracks the previous movement direction of the bob (-1 = left, +1 = right)
+var last_bob_direction: int = 0
 #endregion
 
 #region Movement
+## How far down the player camera should go when the player crouches.
 const CROUCHING_DEPTH: float = -0.9
+## How fast the player moves when walking
 var walking_speed: float = 3.0
+## How fast the player moves when sprinting
 var sprinting_speed: float = 5.0
+## How fast the player moves when crouching
 var crouching_speed: float = 1.0
+## Current speed of the player
 var current_speed: float = walking_speed
+## Defines how high the player can jump in meters
 var jump_height: float = 1.0
-var jump_velocity: float = 0.0
+## True if the player must land before jumping again. 
+## Used to prevent jump spamming on grabbable objects
+var jump_reset: bool = false
+## Tracks the last object the player jumped off of
+var last_jump_object: Object = null
+## How fast the player falls down. Essentially increases gravity for snappier movement.
 var fall_multiplier: float = 2.5
+## Stores the 2D player input for movement (e.g. WASD for keyboard)
 var input_dir: Vector2 = Vector2.ZERO
+## Stores the 3D movement vector of the player in the game
 var direction: Vector3 = Vector3.ZERO
+## Smoothing variable for various animation (e.g. slowing down instead of instantly stopping from run to walk)
 var lerp_speed: float = 10.0
+## Stores the 2D input of the mouse for camera movement
 var mouse_input: Vector2
+## True if the player is moving, false otherwise
 var is_moving: bool = false
+## True if the player is in the air, false otherwise
 var is_in_air: bool = false
 #endregion
 
 #region Camera Settings
+## Default FOV of the player
 var base_fov: float = 90.0
+
+## Default sensitivty of the player
 var normal_sensitivity: float = 0.2
+
+## Current sensitivty of the player
 var current_sensitivity: float = normal_sensitivity
+
+## True if headbobbing is enabled, false otherwise
 var is_headbob_enabled: bool = true
 #endregion
 
 #region Player State
+## Defines the various states the player can be in at any given time.
 enum PlayerState {
 	IDLE_STAND,
 	IDLE_CROUCH,
@@ -173,21 +214,7 @@ func _update_player_camera(delta: float) -> void:
 
 ## Performs the player movement logic
 func _handle_player_movement(delta: float) -> void:
-	# Falling
-	if not is_on_floor():
-		is_in_air = true
-		if velocity.y >= 0: # jumping upwards
-			velocity += get_gravity() * delta
-		else: # falling down
-			velocity += get_gravity() * delta * fall_multiplier
-	else: # Jumping
-		if is_in_air == true: # If true, this is the first frame since landing.
-			is_in_air = false
-			footstep_controller.play_footstep(2.0)
-		if Input.is_action_just_pressed("jump") and player_state != PlayerState.CROUCHING:
-			jump_velocity = sqrt(2 * abs(get_gravity().y) * jump_height)
-			velocity.y = jump_velocity
-			jump_sound_controller.play_jump_sound()
+	_handle_jump_movement(delta)
 	
 	# Movement Logic
 	input_dir = Input.get_vector("left", "right", "forward", "backward")
@@ -200,6 +227,44 @@ func _handle_player_movement(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, current_speed * delta * lerp_speed)
 		
 	move_and_slide()
+		
+## Performs the player jump logic
+func _handle_jump_movement(delta: float) -> void:
+	# Falling
+	if not is_on_floor():
+		is_in_air = true
+		if velocity.y >= 0: # jumping upwards
+			velocity += get_gravity() * delta
+		else: # falling down
+			velocity += get_gravity() * delta * fall_multiplier
+	else: 
+		# Prevent the player from jump spamming on a grabbale object
+		var collider: Object = footstep_sound_controller.surface_detection_cast.get_collider()
+		if collider != null and collider is RigidBody3D:
+			# The player is standing on a grabbale object. Check if they are interacting with it.
+			if interaction_controller.current_object != null and interaction_controller.current_component.get_parent() == collider:
+				last_jump_object = collider
+				# If the player has already jumped once on this object, dont let them jump again
+				if jump_reset:
+					return
+			elif jump_reset and last_jump_object == collider:
+				return
+			else:
+				jump_reset = false
+				last_jump_object = null
+		else:
+			jump_reset = false
+			last_jump_object = null
+		
+		if is_in_air == true: # If true, this is the first frame since landing.
+			is_in_air = false
+			footstep_sound_controller.play_footstep(2.0)
+			jump_reset = false
+		if Input.is_action_just_pressed("jump") and player_state != PlayerState.CROUCHING:
+			var jump_velocity = sqrt(2 * abs(get_gravity().y) * jump_height)
+			velocity.y = jump_velocity
+			jump_sound_controller.play_jump_sound()
+			jump_reset = true
 
 ## Decides if the footstep should be played or not. If yes, triggers the sound effect.
 func _handle_footsteps() -> void:
@@ -219,7 +284,7 @@ func _handle_footsteps() -> void:
 		if current_direction != 0 and current_direction != last_bob_direction:
 			# Head changed direction = peak X reached
 			if is_moving:
-				footstep_controller.play_footstep(step_volume) 
+				footstep_sound_controller.play_footstep(step_volume) 
 			last_bob_direction = current_direction
 
 		last_bob_position_x = head_bobbing_vector.x

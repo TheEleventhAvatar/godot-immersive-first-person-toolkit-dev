@@ -201,5 +201,6 @@ surface_material_override/4 = SubResource("StandardMaterial3D_dbuyn")
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0.08114049, 0)
 shape = SubResource("BoxShape3D_bteh7")
 
-[node name="GrabbableComponent" parent="." unique_id=789116301 instance=ExtResource("1_dbuyn")]
+[node name="GrabbableComponent" parent="." unique_id=789116301 node_paths=PackedStringArray("rigid_body_3d") instance=ExtResource("1_dbuyn")]
 collision_sound_effects = Array[AudioStream]([ExtResource("2_oksbn"), ExtResource("3_267hi"), ExtResource("4_1fllt"), ExtResource("5_3se7j")])
+rigid_body_3d = NodePath("..")

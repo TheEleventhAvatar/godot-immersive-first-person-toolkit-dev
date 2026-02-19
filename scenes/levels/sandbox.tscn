@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://dfav5xy1acxtv" path="res://scenes/prefabs/default_chair.tscn" id="11_w3ud1"]
 [ext_resource type="PackedScene" uid="uid://bpbv878nbf1jg" path="res://scenes/prefabs/default_cube_half_kg.tscn" id="12_cbuer"]
 [ext_resource type="PackedScene" uid="uid://db2wc35rfphit" path="res://scenes/prefabs/default_cube_2kg.tscn" id="13_skuj3"]
+[ext_resource type="PackedScene" uid="uid://8pe6d0dupmmy" path="res://scenes/prefabs/default_door.tscn" id="15_ms66v"]
+[ext_resource type="PackedScene" uid="uid://dffrh2g6vnxem" path="res://scenes/prefabs/default_door_with_brace.tscn" id="16_ejkfy"]
+[ext_resource type="PackedScene" uid="uid://cdpblom50qi2y" path="res://scenes/prefabs/default_brace.tscn" id="17_mioch"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w3ud1"]
 sky_top_color = Color(0.32202908, 0.57793653, 0.9353185, 1)
@@ -371,3 +374,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9196235, 1.1000004)
 
 [node name="DefaultCube5" parent="Default2kgCubes" unique_id=942221717 instance=ExtResource("13_skuj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6000004, 1.9196236, 0.5)
+
+[node name="DefaultDoor" type="Node3D" parent="." unique_id=370908509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.5, -10)
+
+[node name="DefaultDoor" parent="DefaultDoor" unique_id=1109676973 instance=ExtResource("15_ms66v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 1, 0)
+
+[node name="DefaultDoor2" parent="DefaultDoor" unique_id=2145291090 instance=ExtResource("16_ejkfy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2999992, 1, 0)
+
+[node name="Brace" parent="." unique_id=281236297 instance=ExtResource("17_mioch")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.336458, 1.6263194, -9.902044)
+
+[editable path="DefaultDoor/DefaultDoor"]

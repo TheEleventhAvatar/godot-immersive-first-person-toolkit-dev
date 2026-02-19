@@ -82,5 +82,6 @@ shape = SubResource("BoxShape3D_jayx1")
 transform = Transform3D(9, 0, 0, 0, 8.952437, 0.9240391, 0, -0.9240391, 8.952437, -6.109476e-05, 1.382356, -0.37839198)
 shape = SubResource("BoxShape3D_8ttpt")
 
-[node name="GrabbableComponent" parent="." unique_id=1096990407 instance=ExtResource("1_wnm1r")]
+[node name="GrabbableComponent" parent="." unique_id=1096990407 node_paths=PackedStringArray("rigid_body_3d") instance=ExtResource("1_wnm1r")]
 collision_sound_effects = Array[AudioStream]([ExtResource("2_jayx1"), ExtResource("3_8ttpt"), ExtResource("4_c8ngd"), ExtResource("5_teayx")])
+rigid_body_3d = NodePath("..")

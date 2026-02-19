@@ -16,6 +16,10 @@ radius = 0.25
 radius = 0.25
 height = 1.0
 
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lvxji"]
+width = 8
+height = 8
+
 [node name="Player" type="CharacterBody3D" unique_id=1337564211]
 script = ExtResource("1_8afob")
 
@@ -48,10 +52,15 @@ fov = 90.0
 [node name="InteractionRaycast" type="RayCast3D" parent="Head/Eyes/MainCamera" unique_id=310069872]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -3)
+collision_mask = 15
 
-[node name="Hand" type="Marker3D" parent="Head/Eyes/MainCamera" unique_id=1332969184]
+[node name="GrabbableObjectHand" type="Marker3D" parent="Head/Eyes/MainCamera" unique_id=1332969184]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="DoorObjectHand" type="Marker3D" parent="Head/Eyes/MainCamera" unique_id=534287853]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.44067279)
 
 [node name="FootstepSoundController" parent="." unique_id=1794798686 instance=ExtResource("2_dovo2")]
 unique_name_in_owner = true
@@ -62,4 +71,28 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="InteractionController" parent="." unique_id=102984826 instance=ExtResource("4_lvxji")]
-throw_strength = 20.0
+
+[node name="Control" type="Control" parent="." unique_id=2103549397]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1679726432]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_lvxji")
+expand_mode = 1
+stretch_mode = 2

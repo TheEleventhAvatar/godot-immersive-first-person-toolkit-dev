@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cdpblom50qi2y"]
+
+[ext_resource type="Script" uid="uid://511gnto108r6" path="res://scripts/rigid_body_physics_proxy.gd" id="1_7bb1i"]
+[ext_resource type="Texture2D" uid="uid://c255qg6gtvrit" path="res://assets/textures/PrototypeTextures/Red/texture_05.png" id="1_ksnlv"]
+[ext_resource type="PackedScene" uid="uid://byhboh8jvtklg" path="res://scenes/components/grabbable_component.tscn" id="2_7bb1i"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_i031v"]
+size = Vector3(0.08, 0.08, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_okxlq"]
+albedo_texture = ExtResource("1_ksnlv")
+uv1_triplanar = true
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aq7vk"]
+points = PackedVector3Array(0.05, 0.05, 1.1, 0.05, -0.05, 1.1, 0.05, 0.05, -1.1, -0.05, 0.05, 1.1, -0.05, -0.05, 1.1, 0.05, -0.05, -1.1, -0.05, 0.05, -1.1, -0.05, -0.05, -1.1)
+
+[node name="Brace" type="RigidBody3D" unique_id=281236297]
+script = ExtResource("1_7bb1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=511950000]
+mesh = SubResource("BoxMesh_i031v")
+surface_material_override/0 = SubResource("StandardMaterial3D_okxlq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=624020725]
+shape = SubResource("ConvexPolygonShape3D_aq7vk")
+
+[node name="GrabbableComponent" parent="." unique_id=1096990407 instance=ExtResource("2_7bb1i")]

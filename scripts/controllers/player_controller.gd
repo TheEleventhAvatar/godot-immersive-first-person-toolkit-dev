@@ -268,6 +268,7 @@ func _handle_jump_movement(delta: float) -> void:
 
 ## Decides if the footstep should be played or not. If yes, triggers the sound effect.
 func _handle_footsteps() -> void:
+	
 		# Footstep volume is controlled by how fast the player is moving
 		# I.E. crouched steps are almost silent, sprinting steps are amplified
 		var step_volume: float = 0.0
@@ -288,3 +289,4 @@ func _handle_footsteps() -> void:
 			last_bob_direction = current_direction
 
 		last_bob_position_x = head_bobbing_vector.x
+		

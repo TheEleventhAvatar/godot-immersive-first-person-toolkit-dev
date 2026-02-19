@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://8pe6d0dupmmy"]
+
+[ext_resource type="Texture2D" uid="uid://b5wre0fseocvn" path="res://assets/textures/PrototypeTextures/Blue/texture_05.png" id="1_a40ya"]
+[ext_resource type="PackedScene" uid="uid://dxn0o3hw2qhr0" path="res://scenes/components/door_component.tscn" id="2_d0ljd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_d0ljd"]
+size = Vector3(1, 2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75vfs"]
+albedo_texture = ExtResource("1_a40ya")
+uv1_triplanar = true
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vr8dy"]
+points = PackedVector3Array(-0.5, -1, -0.05, -0.5, -1, 0.05, -0.5, 1, -0.05, 0.5, -1, -0.05, 0.5, -1, 0.05, -0.5, 1, 0.05, 0.5, 1, -0.05, 0.5, 1, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ykdqf"]
+size = Vector3(0.1, 2, 0.1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3ju3i"]
+points = PackedVector3Array(-0.05, -1, -0.05, -0.05, -1, 0.05, -0.05, 1, -0.05, 0.05, -1, -0.05, 0.05, -1, 0.05, -0.05, 1, 0.05, 0.05, 1, -0.05, 0.05, 1, 0.05)
+
+[node name="DefaultDoor" type="Node3D" unique_id=1109676973]
+
+[node name="DoorBody" type="RigidBody3D" parent="." unique_id=476464913]
+collision_layer = 8
+collision_mask = 15
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorBody" unique_id=1287234693]
+mesh = SubResource("BoxMesh_d0ljd")
+surface_material_override/0 = SubResource("StandardMaterial3D_75vfs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorBody" unique_id=972902507]
+shape = SubResource("ConvexPolygonShape3D_vr8dy")
+
+[node name="DoorComponent" parent="DoorBody" unique_id=2119716866 node_paths=PackedStringArray("hinge_joint") instance=ExtResource("2_d0ljd")]
+hinge_joint = NodePath("../../HingeJoint3D")
+
+[node name="DoorFrame" type="StaticBody3D" parent="." unique_id=103366379]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorFrame" unique_id=1589562674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+mesh = SubResource("BoxMesh_ykdqf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorFrame" unique_id=1450117282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_3ju3i")
+
+[node name="HingeJoint3D" type="HingeJoint3D" parent="." unique_id=1834408425]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.49999997, 0, 0)
+node_a = NodePath("../DoorBody")
+node_b = NodePath("../DoorFrame")
+angular_limit/enable = true
+angular_limit/upper = 0.0
+angular_limit/lower = -2.0943952

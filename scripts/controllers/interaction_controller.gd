@@ -82,12 +82,22 @@ func _process(delta: float) -> void:
 					current_component.pre_interact() # Called only once when interaction starts
 					
 					# Pass necessary parameters to the GrabbableComponent node
-					if current_component is GrabbableComponent:						
-						_set_hand_position()						
+					if current_component is GrabbableComponent:
+						_set_hand_position()
 						current_component.set_interaction_parameters(grabbable_object_hand, grab_strength, throw_strength)
 						
 					if current_component is DoorComponent:
 						current_component.set_interaction_parameters(door_object_hand)
+				elif Input.is_action_just_pressed("secondary"):
+					current_component = potential_component
+					current_object = potential_object
+					
+					current_component.pre_interact() # Called only once when interaction starts
+					
+					if current_component is DoorComponent:
+						current_component.set_interaction_parameters(door_object_hand)
+						current_component.alt_interact()
+					 
 			else:
 				# If the object has no interactable component, clear current object
 				current_object = null

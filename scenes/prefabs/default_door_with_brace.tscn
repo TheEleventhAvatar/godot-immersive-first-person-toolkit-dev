@@ -28,6 +28,7 @@ points = PackedVector3Array(0.05, 0.05, 0.1, 0.05, -0.05, 0.1, 0.05, 0.05, -0.1,
 [node name="DefaultDoor" type="Node3D" unique_id=1109676973]
 
 [node name="DoorBody" type="RigidBody3D" parent="." unique_id=476464913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
 collision_layer = 8
 collision_mask = 15
 
@@ -71,7 +72,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_3ju3i")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1264664713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5763588, 0, 0.09938568)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6151682, 0, 0.09938568)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1411539958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049855202)
@@ -90,7 +91,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("ConvexPolygonShape3D_51fis")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=669753052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57072765, 0, 0.09938568)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59892046, 0, 0.09938568)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=832252347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049855202)

@@ -60,7 +60,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [node name="DoorObjectHand" type="Marker3D" parent="Head/Eyes/MainCamera" unique_id=534287853]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.44067279)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
 [node name="FootstepSoundController" parent="." unique_id=1794798686 instance=ExtResource("2_dovo2")]
 unique_name_in_owner = true

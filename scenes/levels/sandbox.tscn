@@ -384,7 +384,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 1, 0)
 [node name="DefaultDoor2" parent="DefaultDoor" unique_id=2145291090 instance=ExtResource("16_ejkfy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2999992, 1, 0)
 
+[node name="DefaultDoor3" parent="DefaultDoor" unique_id=1602310334 instance=ExtResource("15_ms66v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 1, 4)
+
 [node name="Brace" parent="." unique_id=281236297 instance=ExtResource("17_mioch")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.336458, 1.6263194, -9.902044)
 
 [editable path="DefaultDoor/DefaultDoor"]
+[editable path="DefaultDoor/DefaultDoor3"]

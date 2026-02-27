@@ -40,7 +40,7 @@ var potential_component: AbstractInteractableComponent
 
 #endregion
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# If the player is currently interacting with an object 
 	if current_object != null:
 		
@@ -53,9 +53,9 @@ func _process(delta: float) -> void:
 			return
 		
 		# Perform appropriate interaction based on player input
-		if Input.is_action_just_pressed("secondary"):  # Secondary button triggers alternate interaction
+		if Input.is_action_pressed("secondary"):  # Secondary button triggers alternate interaction
 			current_component.alt_interact()
-			current_object = null
+			#current_object = null
 		elif Input.is_action_pressed("primary"): # Primary button holds/interacts continuously
 			current_component.interact()
 		else:

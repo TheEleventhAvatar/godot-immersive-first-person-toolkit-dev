@@ -14,9 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://dfav5xy1acxtv" path="res://scenes/prefabs/default_chair.tscn" id="11_w3ud1"]
 [ext_resource type="PackedScene" uid="uid://bpbv878nbf1jg" path="res://scenes/prefabs/default_cube_half_kg.tscn" id="12_cbuer"]
 [ext_resource type="PackedScene" uid="uid://db2wc35rfphit" path="res://scenes/prefabs/default_cube_2kg.tscn" id="13_skuj3"]
-[ext_resource type="PackedScene" uid="uid://8pe6d0dupmmy" path="res://scenes/prefabs/default_door.tscn" id="15_ms66v"]
-[ext_resource type="PackedScene" uid="uid://dffrh2g6vnxem" path="res://scenes/prefabs/default_door_with_brace.tscn" id="16_ejkfy"]
-[ext_resource type="PackedScene" uid="uid://cdpblom50qi2y" path="res://scenes/prefabs/default_brace.tscn" id="17_mioch"]
+[ext_resource type="PackedScene" uid="uid://8uks6gyf1l3r" path="res://scenes/prefabs/default_door_wood_braced.tscn" id="17_mioch"]
+[ext_resource type="Script" uid="uid://511gnto108r6" path="res://scripts/rigid_body_physics_proxy.gd" id="18_mrfur"]
+[ext_resource type="PackedScene" uid="uid://c7mfm3k55r4ie" path="res://scenes/prefabs/default_door_wood_reversed.tscn" id="19_4liik"]
+[ext_resource type="PackedScene" uid="uid://byhboh8jvtklg" path="res://scenes/components/grabbable_component.tscn" id="19_et3pb"]
+[ext_resource type="PackedScene" uid="uid://bufiome21cag3" path="res://scenes/prefabs/default_door_wood.tscn" id="19_mrfur"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w3ud1"]
 sky_top_color = Color(0.32202908, 0.57793653, 0.9353185, 1)
@@ -98,6 +100,16 @@ uv1_triplanar = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skuj3"]
 albedo_texture = ExtResource("9_uq7s3")
 uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_i031v"]
+size = Vector3(0.08, 0.08, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_okxlq"]
+albedo_texture = ExtResource("6_swuqm")
+uv1_triplanar = true
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0nw5b"]
+points = PackedVector3Array(0.04, 0.04, 1.1, 0.04, -0.04, 1.1, 0.04, 0.04, -1.1, -0.04, 0.04, 1.1, -0.04, -0.04, 1.1, 0.04, -0.04, -1.1, -0.04, 0.04, -1.1, -0.04, -0.04, -1.1)
 
 [node name="Sandbox" type="Node3D" unique_id=748089682]
 
@@ -307,7 +319,7 @@ text = "CARPET
 "
 
 [node name="DefaultChairs" type="Node3D" parent="." unique_id=117674965]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.300001, 0, -10.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.740747, 0, -10.8)
 
 [node name="DefaultChair" parent="DefaultChairs" unique_id=1484844496 instance=ExtResource("11_w3ud1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.49999997, 0.8999996)
@@ -321,8 +333,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39999962, 0.5, 1.6999998)
 [node name="DefaultChair4" parent="DefaultChairs" unique_id=1085238696 instance=ExtResource("11_w3ud1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 0.5, 1.6999998)
 
+[node name="Label3D" type="Label3D" parent="DefaultChairs" unique_id=1162153130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08813763, 3.2461135, 0.8170748)
+pixel_size = 0.01
+modulate = Color(0.7870712, 0.5427756, 0.37005195, 1)
+text = "1.5kg Chairs"
+
 [node name="DefaultHalfKgCubes" type="Node3D" parent="." unique_id=1079848651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.179142, 0, -10)
 
 [node name="DefaultCube" parent="DefaultHalfKgCubes" unique_id=1580900970 instance=ExtResource("12_cbuer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70479757, 0)
@@ -338,6 +356,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70479757, 0.5)
 
 [node name="DefaultCube5" parent="DefaultHalfKgCubes" unique_id=631271432 instance=ExtResource("12_cbuer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19999981, 1.2047975, 0.3000002)
+
+[node name="Label3D" type="Label3D" parent="DefaultHalfKgCubes" unique_id=1960561531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5393634, 3.2461135, 0)
+pixel_size = 0.01
+modulate = Color(0.9786561, 0.87116283, 1.540184e-06, 1)
+text = "0.5kg Cubes"
 
 [node name="Default1kgCubes" type="Node3D" parent="." unique_id=1262527716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -10)
@@ -357,6 +381,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0050196648, 0.9, 0.9000006)
 [node name="DefaultCube5" parent="Default1kgCubes" unique_id=194854496 instance=ExtResource("11_swuqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99498034, 0.9, 0.9000006)
 
+[node name="Label3D" type="Label3D" parent="Default1kgCubes" unique_id=834586282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5152607, 3.2461135, 0)
+pixel_size = 0.01
+modulate = Color(0.30423313, 0.82218313, 0.36887056, 1)
+text = "1.0kg Cubes"
+
 [node name="Default2kgCubes" type="Node3D" parent="." unique_id=1216694833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 0, -10)
 
@@ -375,20 +405,67 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9196235, 1.1000004)
 [node name="DefaultCube5" parent="Default2kgCubes" unique_id=942221717 instance=ExtResource("13_skuj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6000004, 1.9196236, 0.5)
 
+[node name="Label3D" type="Label3D" parent="Default2kgCubes" unique_id=1176235516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9118624, 3.2461135, 0)
+pixel_size = 0.01
+modulate = Color(0.11435083, 0.3909144, 0.9023976, 1)
+text = "2.0kg Cubes"
+
 [node name="DefaultDoor" type="Node3D" parent="." unique_id=370908509]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.5, -10)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -22, 0.5, -10)
 
-[node name="DefaultDoor" parent="DefaultDoor" unique_id=1109676973 instance=ExtResource("15_ms66v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 1, 0)
+[node name="prop_door" parent="DefaultDoor" unique_id=2114435632 instance=ExtResource("19_mrfur")]
+transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278474e-07, 0.13029289, 0, 3.1994972)
 
-[node name="DefaultDoor2" parent="DefaultDoor" unique_id=2145291090 instance=ExtResource("16_ejkfy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2999992, 1, 0)
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door" unique_id=1821193345]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -0.23499966, 1.1732566, 0.042672157)
+pixel_size = 0.01
+text = "FWD + R"
 
-[node name="DefaultDoor3" parent="DefaultDoor" unique_id=1602310334 instance=ExtResource("15_ms66v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 1, 4)
+[node name="prop_door2" parent="DefaultDoor" unique_id=573727684 instance=ExtResource("19_4liik")]
+transform = Transform3D(-1.09278474e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.09278474e-07, -0.12471008, 4.7683716e-07, 3.8365002)
 
-[node name="Brace" parent="." unique_id=281236297 instance=ExtResource("17_mioch")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.336458, 1.6263194, -9.902044)
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door2" unique_id=2086274101]
+transform = Transform3D(-0.25, 0, 2.1855694e-08, 0, 0.25, 0, -2.1855694e-08, 0, -0.25, -0.23499966, 1.1732568, 0.042672396)
+pixel_size = 0.01
+text = "FWD + L"
 
-[editable path="DefaultDoor/DefaultDoor"]
-[editable path="DefaultDoor/DefaultDoor3"]
+[node name="prop_door3" parent="DefaultDoor" unique_id=545967991 instance=ExtResource("19_mrfur")]
+transform = Transform3D(-1.0927843e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.0927843e-07, -0.12471008, 0, -0.16350174)
+
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door3" unique_id=624050906]
+transform = Transform3D(-0.25, 0, -2.1855694e-08, 0, 0.25, 0, 2.1855694e-08, 0, -0.25, -0.23500061, 1.1732566, 0.042672396)
+pixel_size = 0.01
+text = "BWD + L"
+
+[node name="prop_door4" parent="DefaultDoor" unique_id=1575201508 instance=ExtResource("19_4liik")]
+transform = Transform3D(3.2783544e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, 3.2783544e-07, 0.13029289, 4.7683716e-07, -0.8005047)
+
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door4" unique_id=1043621059]
+transform = Transform3D(0.25, 0, 3.5527137e-15, 0, 0.25, 0, -3.5527137e-15, 0, 0.25, -0.23500061, 1.1732568, 0.042672634)
+pixel_size = 0.01
+text = "BWD + R"
+
+[node name="prop_door5" parent="DefaultDoor" unique_id=144523259 instance=ExtResource("17_mioch")]
+transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278474e-07, 0.045988083, 0, -2.6618576)
+
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door5" unique_id=1188759405]
+transform = Transform3D(0.25, 0, 3.5527137e-15, 0, 0.25, 0, -3.5527137e-15, 0, 0.25, -0.23500061, 1.1732568, 0.042672634)
+pixel_size = 0.01
+text = "FWD + R
+BLOCKED"
+
+[node name="Brace" type="RigidBody3D" parent="DefaultDoor" unique_id=281236297]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.2553463, 1.39543, -3.2580643)
+script = ExtResource("18_mrfur")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DefaultDoor/Brace" unique_id=511950000]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.935, 0, 0, 0)
+mesh = SubResource("BoxMesh_i031v")
+surface_material_override/0 = SubResource("StandardMaterial3D_okxlq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DefaultDoor/Brace" unique_id=594214741]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.935, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_0nw5b")
+
+[node name="GrabbableComponent" parent="DefaultDoor/Brace" unique_id=1096990407 instance=ExtResource("19_et3pb")]

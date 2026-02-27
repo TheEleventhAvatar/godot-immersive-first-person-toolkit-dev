@@ -75,7 +75,6 @@ var last_volume: float = 100.0
 
 #endregion
 
-
 func _ready() -> void:
 	super()
 	
@@ -135,14 +134,14 @@ func alt_interact() -> void:
 		rigid_body_3d.linear_velocity = throw_direction * throw_strength
 
 		# Add a random spin to the object (applied to its angular velocity)
-		var random_spin := Vector3(randf_range(-1.0, 1.0),randf_range(-1.0, 1.0),randf_range(-1.0, 1.0)).normalized()
+		var random_spin: Vector3 = Vector3(randf_range(-1.0, 1.0),randf_range(-1.0, 1.0),randf_range(-1.0, 1.0)).normalized()
 		rigid_body_3d.angular_velocity = random_spin * randf_range(1.0, 5.0)
-
+		
 		# Prevent the player from instantly regrabbing the object out of the air
 		can_interact = false
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(1.0).timeout
 		can_interact = true
-		
+
 ## Runs once, when the player LAST interacts with an object
 func post_interact() -> void:
 	super()

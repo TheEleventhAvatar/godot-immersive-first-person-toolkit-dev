@@ -103,8 +103,8 @@ func pre_interact() -> void:
 	last_volume = 100.0
 
 ## Run every frame while the player is interacting with this object
-func interact() -> void:
-	super()
+func interact(delta: float) -> void:
+	super(delta)
 
 	# If something else has determined this object should be interacted with, return.
 	if not can_interact:
@@ -116,8 +116,8 @@ func interact() -> void:
 		rigid_body_3d.linear_velocity = (_calculate_object_distance() * (grab_strength / rigid_body_3d.mass))
 
 ## Alternate interaction using secondary button (throw)
-func alt_interact() -> void:
-	super()
+func alt_interact(delta: float) -> void:
+	super(delta)
 
 	# If something else has determined this object should be interacted with, return.
 	if not can_interact:

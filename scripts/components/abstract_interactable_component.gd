@@ -36,10 +36,10 @@ func pre_interact() -> void:
 	is_interacting = true
 	
 ## Run every frame while the player is interacting with this object
-func interact() -> void: return
+func interact(_delta: float) -> void: return
 
 ## Alternate interaction using secondary button
-func alt_interact() -> void: return 
+func alt_interact(_delta: float) -> void: return 
 	
 ## Runs once, when the player LAST interacts with an object
 func post_interact() -> void:

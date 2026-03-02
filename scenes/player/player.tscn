@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dfhayg443su8j"]
+[gd_scene load_steps=9 format=3 uid="uid://dfhayg443su8j"]
 
 [ext_resource type="Script" uid="uid://do3o3p43mmka0" path="res://scripts/controllers/player_controller.gd" id="1_8afob"]
 [ext_resource type="PackedScene" uid="uid://rsdj7who81f5" path="res://scenes/controllers/footstep_sound_controller.tscn" id="2_dovo2"]
@@ -20,59 +20,59 @@ height = 1.0
 width = 8
 height = 8
 
-[node name="Player" type="CharacterBody3D" unique_id=1337564211]
+[node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_8afob")
 
-[node name="StandingCollisionShape" type="CollisionShape3D" parent="." unique_id=1772064419]
+[node name="StandingCollisionShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9995936, 0)
 shape = SubResource("CapsuleShape3D_8afob")
 
-[node name="StandupCheck" type="ShapeCast3D" parent="." unique_id=1752839767]
+[node name="StandupCheck" type="ShapeCast3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("CylinderShape3D_8afob")
 
-[node name="CrouchingCollisionShape" type="CollisionShape3D" parent="." unique_id=1369124331]
+[node name="CrouchingCollisionShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_ebec5")
 
-[node name="Head" type="Node3D" parent="." unique_id=521326472]
+[node name="Head" type="Node3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 
-[node name="Eyes" type="Node3D" parent="Head" unique_id=1799415242]
+[node name="Eyes" type="Node3D" parent="Head"]
 unique_name_in_owner = true
 
-[node name="MainCamera" type="Camera3D" parent="Head/Eyes" unique_id=100642764]
+[node name="MainCamera" type="Camera3D" parent="Head/Eyes"]
 unique_name_in_owner = true
 cull_mask = 524285
 current = true
 fov = 90.0
 
-[node name="InteractionRaycast" type="RayCast3D" parent="Head/Eyes/MainCamera" unique_id=310069872]
+[node name="InteractionRaycast" type="RayCast3D" parent="Head/Eyes/MainCamera"]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -3)
 collision_mask = 15
 
-[node name="GrabbableObjectHand" type="Marker3D" parent="Head/Eyes/MainCamera" unique_id=1332969184]
+[node name="GrabbableObjectHand" type="Marker3D" parent="Head/Eyes/MainCamera"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="DoorObjectHand" type="Marker3D" parent="Head/Eyes/MainCamera" unique_id=534287853]
+[node name="DoorObjectHand" type="Marker3D" parent="Head/Eyes/MainCamera"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
-[node name="FootstepSoundController" parent="." unique_id=1794798686 instance=ExtResource("2_dovo2")]
+[node name="FootstepSoundController" parent="." instance=ExtResource("2_dovo2")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
-[node name="JumpSoundController" parent="." unique_id=2103159509 instance=ExtResource("3_gmlin")]
+[node name="JumpSoundController" parent="." instance=ExtResource("3_gmlin")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
-[node name="InteractionController" parent="." unique_id=102984826 instance=ExtResource("4_lvxji")]
+[node name="InteractionController" parent="." instance=ExtResource("4_lvxji")]
 
-[node name="Control" type="Control" parent="." unique_id=2103549397]
+[node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,17 +80,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1679726432]
+[node name="TextureRect" type="TextureRect" parent="Control"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = -4.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("NoiseTexture2D_lvxji")

@@ -19,6 +19,10 @@
 [ext_resource type="PackedScene" uid="uid://c7mfm3k55r4ie" path="res://scenes/prefabs/default_door_wood_reversed.tscn" id="19_4liik"]
 [ext_resource type="PackedScene" uid="uid://byhboh8jvtklg" path="res://scenes/components/grabbable_component.tscn" id="19_et3pb"]
 [ext_resource type="PackedScene" uid="uid://bufiome21cag3" path="res://scenes/prefabs/default_door_wood.tscn" id="19_mrfur"]
+[ext_resource type="PackedScene" uid="uid://cebrmev7xeyei" path="res://scenes/prefabs/default_lever.tscn" id="20_4liik"]
+[ext_resource type="PackedScene" uid="uid://crcjhfgpbh4em" path="res://scenes/prefabs/default_spotlight.tscn" id="21_0nw5b"]
+[ext_resource type="Texture2D" uid="uid://cn340wfm4e2wq" path="res://assets/textures/PrototypeTextures/Blue/texture_10.png" id="22_1g8a3"]
+[ext_resource type="Texture2D" uid="uid://dxufbnyjrmiqh" path="res://assets/textures/PrototypeTextures/Orange/texture_10.png" id="22_biqk5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w3ud1"]
 sky_top_color = Color(0.32202908, 0.57793653, 0.9353185, 1)
@@ -111,361 +115,441 @@ uv1_triplanar = true
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0nw5b"]
 points = PackedVector3Array(0.04, 0.04, 1.1, 0.04, -0.04, 1.1, 0.04, 0.04, -1.1, -0.04, 0.04, 1.1, -0.04, -0.04, 1.1, 0.04, -0.04, -1.1, -0.04, 0.04, -1.1, -0.04, -0.04, -1.1)
 
-[node name="Sandbox" type="Node3D" unique_id=748089682]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_biqk5"]
+albedo_texture = ExtResource("22_biqk5")
+uv1_triplanar = true
 
-[node name="Player" parent="." unique_id=1607584572 instance=ExtResource("1_ea3gy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glq4r"]
+albedo_texture = ExtResource("22_1g8a3")
+uv1_triplanar = true
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1386551079]
+[node name="Sandbox" type="Node3D" unique_id=1579560515]
+
+[node name="Player" parent="." unique_id=2095686807 instance=ExtResource("1_ea3gy")]
+transform = Transform3D(-1, 0, -8.940697e-08, 0, 1, 0, 8.940697e-08, 0, -1, -23.197063, 0, 2.574565)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1511869009]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1962471911]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1494752131]
 environment = SubResource("Environment_cbuer")
 
-[node name="StartingArea" type="Node3D" parent="." unique_id=1632829408]
+[node name="StartingArea" type="Node3D" parent="." unique_id=1616702324]
 
-[node name="Floor" type="CSGBox3D" parent="StartingArea" unique_id=1794248373]
+[node name="Floor" type="CSGBox3D" parent="StartingArea" unique_id=1559602104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
 use_collision = true
 size = Vector3(40, 1, 24)
 material = SubResource("StandardMaterial3D_ms66v")
 
-[node name="Wall" type="CSGBox3D" parent="StartingArea" unique_id=1425119219]
+[node name="Wall" type="CSGBox3D" parent="StartingArea" unique_id=1029298175]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 2.4942286, 0)
 use_collision = true
 size = Vector3(1, 5, 24)
 material = SubResource("StandardMaterial3D_ejkfy")
 
-[node name="StutterCheck" type="CSGBox3D" parent="StartingArea" unique_id=2147270078]
+[node name="StutterCheck" type="CSGBox3D" parent="StartingArea" unique_id=1553544576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
 material = SubResource("StandardMaterial3D_uq7s3")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/StutterCheck" unique_id=799267311]
+[node name="Label3D" type="Label3D" parent="StartingArea/StutterCheck" unique_id=2014962536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 billboard = 1
 text = "JITTER
 CHECK"
 
-[node name="CrouchTesting" type="Node3D" parent="StartingArea" unique_id=1675559978]
+[node name="CrouchTesting" type="Node3D" parent="StartingArea" unique_id=805112768]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.048456, 2.1, 8.499998)
 
-[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting" unique_id=1567122643]
+[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting" unique_id=322538134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37849617, 1.9151444, 1.7554235)
 pixel_size = 0.01
 text = "CROUCH TESTING"
 
-[node name="CrouchCheck1" type="CSGBox3D" parent="StartingArea/CrouchTesting" unique_id=1324597159]
+[node name="CrouchCheck1" type="CSGBox3D" parent="StartingArea/CrouchTesting" unique_id=1903275559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5484564, 0, -2.861023e-06)
 use_collision = true
 size = Vector3(5, 1, 2)
 material = SubResource("StandardMaterial3D_mioch")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting/CrouchCheck1" unique_id=321758216]
+[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting/CrouchCheck1" unique_id=1792244030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0219455)
 text = "1.1m Gap"
 
-[node name="CrouchCheck2" type="CSGBox3D" parent="StartingArea/CrouchTesting" unique_id=427855810]
+[node name="CrouchCheck2" type="CSGBox3D" parent="StartingArea/CrouchTesting" unique_id=1835697294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4515438, -0.099999905, -1.9073486e-06)
 use_collision = true
 size = Vector3(5, 1, 2)
 material = SubResource("StandardMaterial3D_n6xkf")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting/CrouchCheck2" unique_id=2122530271]
+[node name="Label3D" type="Label3D" parent="StartingArea/CrouchTesting/CrouchCheck2" unique_id=160107974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0219455)
 text = "1.0m Gap"
 
-[node name="JumpTesting" type="Node3D" parent="StartingArea" unique_id=724382408]
+[node name="JumpTesting" type="Node3D" parent="StartingArea" unique_id=1000923952]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.0212364, 1, 9.5)
 
-[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting" unique_id=538964777]
+[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting" unique_id=708263026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37849545, 2.9151444, 2.755424)
 pixel_size = 0.01
 text = "JUMP TESTING"
 
-[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting" unique_id=1772009715]
+[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting" unique_id=1531174881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0000002, 0, 1)
 use_collision = true
 size = Vector3(2, 1, 2)
 material = SubResource("StandardMaterial3D_mioch")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting/JumpCheck" unique_id=1710199536]
+[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting/JumpCheck" unique_id=42352881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0219455)
 text = "1.0m"
 
-[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting/JumpCheck" unique_id=1715716865]
+[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting/JumpCheck" unique_id=1707458318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0.5, -2)
 use_collision = true
 size = Vector3(2, 2, 2)
 material = SubResource("StandardMaterial3D_mioch")
 
-[node name="JumpCheck2" type="CSGBox3D" parent="StartingArea/JumpTesting" unique_id=1219603379]
+[node name="JumpCheck2" type="CSGBox3D" parent="StartingArea/JumpTesting" unique_id=1428392450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9999995, 0.100000024, 1)
 use_collision = true
 size = Vector3(2, 1.2, 2)
 material = SubResource("StandardMaterial3D_mrfur")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting/JumpCheck2" unique_id=1456170886]
+[node name="Label3D" type="Label3D" parent="StartingArea/JumpTesting/JumpCheck2" unique_id=720747657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.100000024, 1.021945)
 text = "1.2m"
 
-[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting/JumpCheck2" unique_id=1894176597]
+[node name="JumpCheck" type="CSGBox3D" parent="StartingArea/JumpTesting/JumpCheck2" unique_id=182619396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.505, -2)
 use_collision = true
 size = Vector3(2, 2.2, 2)
 material = SubResource("StandardMaterial3D_4liik")
 
-[node name="InclineTesting" type="Node3D" parent="StartingArea" unique_id=5541948]
+[node name="InclineTesting" type="Node3D" parent="StartingArea" unique_id=1118909540]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13, 2.5, 9.5)
 
-[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting" unique_id=1126584219]
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting" unique_id=604821189]
 transform = Transform3D(-1.5893253e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, -1.5893253e-08, -2.6215081, 1.7343774, -0.2445755)
 pixel_size = 0.01
 text = "INCLINE TESTING"
 
-[node name="AngleCheck" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=15868591]
+[node name="AngleCheck" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=243795758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, -1, -6.0000005)
 use_collision = true
 mesh = SubResource("PrismMesh_et3pb")
 material = SubResource("StandardMaterial3D_0nw5b")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck" unique_id=490248056]
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck" unique_id=269769450]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 0)
 text = "≈ 26.6°"
 
-[node name="AngleCheck2" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=417974508]
+[node name="AngleCheck2" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=1663171349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2)
 use_collision = true
 mesh = SubResource("PrismMesh_1g8a3")
 material = SubResource("StandardMaterial3D_0nw5b")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck2" unique_id=1767994787]
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck2" unique_id=945300971]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.0000005, -0.5, 0)
 text = "≈ 36.9°"
 
-[node name="AngleCheck3" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=1949403663]
+[node name="AngleCheck3" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=637730401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 use_collision = true
 mesh = SubResource("PrismMesh_biqk5")
 material = SubResource("StandardMaterial3D_0nw5b")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck3" unique_id=2041975495]
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck3" unique_id=1748680196]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9999986, -1, 0.021945953)
 text = "≈ 45.0°"
 
-[node name="AngleCheck4" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=974360616]
+[node name="AngleCheck4" type="CSGMesh3D" parent="StartingArea/InclineTesting" unique_id=2009390280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 6)
 use_collision = true
 mesh = SubResource("PrismMesh_glq4r")
 material = SubResource("StandardMaterial3D_fp78h")
 
-[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck4" unique_id=597421892]
+[node name="Label3D" type="Label3D" parent="StartingArea/InclineTesting/AngleCheck4" unique_id=1405369264]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9999986, -1.5, 0.021945953)
 text = "≈ 51.34°"
 
-[node name="FootstepTesting" type="Node3D" parent="." unique_id=1939970106]
+[node name="FootstepTesting" type="Node3D" parent="." unique_id=342087375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -19.5)
 
-[node name="Label3D" type="Label3D" parent="FootstepTesting" unique_id=753788592]
+[node name="Label3D" type="Label3D" parent="FootstepTesting" unique_id=181632546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.6820898, 5)
 pixel_size = 0.01
 text = "FOOTSTEP TESTING"
 
-[node name="Floor" type="CSGBox3D" parent="FootstepTesting" unique_id=1310553390]
+[node name="Floor" type="CSGBox3D" parent="FootstepTesting" unique_id=1430541689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -0.5)
 use_collision = true
 size = Vector3(16, 1, 16)
 material = SubResource("StandardMaterial3D_ms66v")
 
-[node name="Grass" type="CSGBox3D" parent="FootstepTesting" unique_id=694930278 groups=["Grass"]]
+[node name="Grass" type="CSGBox3D" parent="FootstepTesting" unique_id=1979996921 groups=["Grass"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 0)
 use_collision = true
 size = Vector3(2, 1, 10)
 material = SubResource("StandardMaterial3D_fer5g")
 
-[node name="Label3D" type="Label3D" parent="FootstepTesting/Grass" unique_id=205784484]
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Grass" unique_id=1208912012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
 text = "GRASS"
 
-[node name="Snow" type="CSGBox3D" parent="FootstepTesting" unique_id=2031896557 groups=["Snow"]]
+[node name="Snow" type="CSGBox3D" parent="FootstepTesting" unique_id=1463063403 groups=["Snow"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 0)
 use_collision = true
 size = Vector3(2, 1, 10)
 material = SubResource("StandardMaterial3D_swuqm")
 
-[node name="Label3D" type="Label3D" parent="FootstepTesting/Snow" unique_id=921162466]
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Snow" unique_id=88119339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
 text = "SNOW"
 
-[node name="Concrete" type="CSGBox3D" parent="FootstepTesting" unique_id=1365690476 groups=["Concrete"]]
+[node name="Concrete" type="CSGBox3D" parent="FootstepTesting" unique_id=1382747002 groups=["Concrete"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 0)
 use_collision = true
 size = Vector3(2, 1, 10)
 material = SubResource("StandardMaterial3D_w3ud1")
 
-[node name="Label3D" type="Label3D" parent="FootstepTesting/Concrete" unique_id=1919671606]
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Concrete" unique_id=1948348195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
 text = "CONCRETE"
 
-[node name="Carpet" type="CSGBox3D" parent="FootstepTesting" unique_id=852895207 groups=["Carpet"]]
+[node name="Carpet" type="CSGBox3D" parent="FootstepTesting" unique_id=965392184 groups=["Carpet"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.05, 0)
 use_collision = true
 size = Vector3(2, 1, 10)
 material = SubResource("StandardMaterial3D_skuj3")
 
-[node name="Label3D" type="Label3D" parent="FootstepTesting/Carpet" unique_id=297099801]
+[node name="Label3D" type="Label3D" parent="FootstepTesting/Carpet" unique_id=779696910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
 text = "CARPET
 "
 
-[node name="DefaultChairs" type="Node3D" parent="." unique_id=117674965]
+[node name="DefaultChairs" type="Node3D" parent="." unique_id=1482476498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.740747, 0, -10.8)
 
-[node name="DefaultChair" parent="DefaultChairs" unique_id=1484844496 instance=ExtResource("11_w3ud1")]
+[node name="DefaultChair" parent="DefaultChairs" unique_id=148168665 instance=ExtResource("11_w3ud1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.49999997, 0.8999996)
 
-[node name="DefaultChair2" parent="DefaultChairs" unique_id=1711299964 instance=ExtResource("11_w3ud1")]
+[node name="DefaultChair2" parent="DefaultChairs" unique_id=257380182 instance=ExtResource("11_w3ud1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39999962, 0.49999997, 0.8999996)
 
-[node name="DefaultChair3" parent="DefaultChairs" unique_id=97258214 instance=ExtResource("11_w3ud1")]
+[node name="DefaultChair3" parent="DefaultChairs" unique_id=457894265 instance=ExtResource("11_w3ud1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39999962, 0.5, 1.6999998)
 
-[node name="DefaultChair4" parent="DefaultChairs" unique_id=1085238696 instance=ExtResource("11_w3ud1")]
+[node name="DefaultChair4" parent="DefaultChairs" unique_id=198887558 instance=ExtResource("11_w3ud1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 0.5, 1.6999998)
 
-[node name="Label3D" type="Label3D" parent="DefaultChairs" unique_id=1162153130]
+[node name="Label3D" type="Label3D" parent="DefaultChairs" unique_id=286432723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08813763, 3.2461135, 0.8170748)
 pixel_size = 0.01
 modulate = Color(0.7870712, 0.5427756, 0.37005195, 1)
 text = "1.5kg Chairs"
 
-[node name="DefaultHalfKgCubes" type="Node3D" parent="." unique_id=1079848651]
+[node name="DefaultHalfKgCubes" type="Node3D" parent="." unique_id=300982145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.179142, 0, -10)
 
-[node name="DefaultCube" parent="DefaultHalfKgCubes" unique_id=1580900970 instance=ExtResource("12_cbuer")]
+[node name="DefaultCube" parent="DefaultHalfKgCubes" unique_id=1075722806 instance=ExtResource("12_cbuer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70479757, 0)
 
-[node name="DefaultCube2" parent="DefaultHalfKgCubes" unique_id=1218057006 instance=ExtResource("12_cbuer")]
+[node name="DefaultCube2" parent="DefaultHalfKgCubes" unique_id=732184853 instance=ExtResource("12_cbuer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.70479757, 0)
 
-[node name="DefaultCube3" parent="DefaultHalfKgCubes" unique_id=75423885 instance=ExtResource("12_cbuer")]
+[node name="DefaultCube3" parent="DefaultHalfKgCubes" unique_id=821515408 instance=ExtResource("12_cbuer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.70479757, 0.5)
 
-[node name="DefaultCube4" parent="DefaultHalfKgCubes" unique_id=1523371879 instance=ExtResource("12_cbuer")]
+[node name="DefaultCube4" parent="DefaultHalfKgCubes" unique_id=1088266955 instance=ExtResource("12_cbuer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70479757, 0.5)
 
-[node name="DefaultCube5" parent="DefaultHalfKgCubes" unique_id=631271432 instance=ExtResource("12_cbuer")]
+[node name="DefaultCube5" parent="DefaultHalfKgCubes" unique_id=1591812209 instance=ExtResource("12_cbuer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19999981, 1.2047975, 0.3000002)
 
-[node name="Label3D" type="Label3D" parent="DefaultHalfKgCubes" unique_id=1960561531]
+[node name="Label3D" type="Label3D" parent="DefaultHalfKgCubes" unique_id=2018926842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5393634, 3.2461135, 0)
 pixel_size = 0.01
 modulate = Color(0.9786561, 0.87116283, 1.540184e-06, 1)
 text = "0.5kg Cubes"
 
-[node name="Default1kgCubes" type="Node3D" parent="." unique_id=1262527716]
+[node name="Default1kgCubes" type="Node3D" parent="." unique_id=779433975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -10)
 
-[node name="DefaultCube" parent="Default1kgCubes" unique_id=1564549403 instance=ExtResource("11_swuqm")]
+[node name="DefaultCube" parent="Default1kgCubes" unique_id=638281516 instance=ExtResource("11_swuqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
-[node name="DefaultCube2" parent="Default1kgCubes" unique_id=882365521 instance=ExtResource("11_swuqm")]
+[node name="DefaultCube2" parent="Default1kgCubes" unique_id=2077464968 instance=ExtResource("11_swuqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.9, 0)
 
-[node name="DefaultCube3" parent="Default1kgCubes" unique_id=1135818417 instance=ExtResource("11_swuqm")]
+[node name="DefaultCube3" parent="Default1kgCubes" unique_id=1765504692 instance=ExtResource("11_swuqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.6999999, 0.5)
 
-[node name="DefaultCube4" parent="Default1kgCubes" unique_id=339404941 instance=ExtResource("11_swuqm")]
+[node name="DefaultCube4" parent="Default1kgCubes" unique_id=2122010335 instance=ExtResource("11_swuqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0050196648, 0.9, 0.9000006)
 
-[node name="DefaultCube5" parent="Default1kgCubes" unique_id=194854496 instance=ExtResource("11_swuqm")]
+[node name="DefaultCube5" parent="Default1kgCubes" unique_id=1071675085 instance=ExtResource("11_swuqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99498034, 0.9, 0.9000006)
 
-[node name="Label3D" type="Label3D" parent="Default1kgCubes" unique_id=834586282]
+[node name="Label3D" type="Label3D" parent="Default1kgCubes" unique_id=1237252101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5152607, 3.2461135, 0)
 pixel_size = 0.01
 modulate = Color(0.30423313, 0.82218313, 0.36887056, 1)
 text = "1.0kg Cubes"
 
-[node name="Default2kgCubes" type="Node3D" parent="." unique_id=1216694833]
+[node name="Default2kgCubes" type="Node3D" parent="." unique_id=318500882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 0, -10)
 
-[node name="DefaultCube" parent="Default2kgCubes" unique_id=240186716 instance=ExtResource("13_skuj3")]
+[node name="DefaultCube" parent="Default2kgCubes" unique_id=73719887 instance=ExtResource("13_skuj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9196235, 0)
 
-[node name="DefaultCube2" parent="Default2kgCubes" unique_id=1485459447 instance=ExtResource("13_skuj3")]
+[node name="DefaultCube2" parent="Default2kgCubes" unique_id=1592701003 instance=ExtResource("13_skuj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1000004, 0.9196235, 0)
 
-[node name="DefaultCube3" parent="Default2kgCubes" unique_id=282415528 instance=ExtResource("13_skuj3")]
+[node name="DefaultCube3" parent="Default2kgCubes" unique_id=874281018 instance=ExtResource("13_skuj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1000004, 0.9196235, 1.1000004)
 
-[node name="DefaultCube4" parent="Default2kgCubes" unique_id=194753108 instance=ExtResource("13_skuj3")]
+[node name="DefaultCube4" parent="Default2kgCubes" unique_id=460564653 instance=ExtResource("13_skuj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9196235, 1.1000004)
 
-[node name="DefaultCube5" parent="Default2kgCubes" unique_id=942221717 instance=ExtResource("13_skuj3")]
+[node name="DefaultCube5" parent="Default2kgCubes" unique_id=1526631994 instance=ExtResource("13_skuj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6000004, 1.9196236, 0.5)
 
-[node name="Label3D" type="Label3D" parent="Default2kgCubes" unique_id=1176235516]
+[node name="Label3D" type="Label3D" parent="Default2kgCubes" unique_id=1070609987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9118624, 3.2461135, 0)
 pixel_size = 0.01
 modulate = Color(0.11435083, 0.3909144, 0.9023976, 1)
 text = "2.0kg Cubes"
 
-[node name="DefaultDoor" type="Node3D" parent="." unique_id=370908509]
+[node name="DefaultDoor" type="Node3D" parent="." unique_id=1587800352]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -22, 0.5, -10)
 
-[node name="prop_door" parent="DefaultDoor" unique_id=2114435632 instance=ExtResource("19_mrfur")]
+[node name="prop_door" parent="DefaultDoor" unique_id=637166582 instance=ExtResource("19_mrfur")]
 transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278474e-07, 0.13029289, 0, 3.1994972)
 
-[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door" unique_id=1821193345]
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door" unique_id=110672495]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -0.23499966, 1.1732566, 0.042672157)
 pixel_size = 0.01
 text = "FWD + R"
 
-[node name="prop_door2" parent="DefaultDoor" unique_id=573727684 instance=ExtResource("19_4liik")]
+[node name="prop_door2" parent="DefaultDoor" unique_id=109122205 instance=ExtResource("19_4liik")]
 transform = Transform3D(-1.09278474e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.09278474e-07, -0.12471008, 4.7683716e-07, 3.8365002)
 
-[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door2" unique_id=2086274101]
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door2" unique_id=228523928]
 transform = Transform3D(-0.25, 0, 2.1855694e-08, 0, 0.25, 0, -2.1855694e-08, 0, -0.25, -0.23499966, 1.1732568, 0.042672396)
 pixel_size = 0.01
 text = "FWD + L"
 
-[node name="prop_door3" parent="DefaultDoor" unique_id=545967991 instance=ExtResource("19_mrfur")]
+[node name="prop_door3" parent="DefaultDoor" unique_id=1723921833 instance=ExtResource("19_mrfur")]
 transform = Transform3D(-1.0927843e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.0927843e-07, -0.12471008, 0, -0.16350174)
 
-[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door3" unique_id=624050906]
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door3" unique_id=949565640]
 transform = Transform3D(-0.25, 0, -2.1855694e-08, 0, 0.25, 0, 2.1855694e-08, 0, -0.25, -0.23500061, 1.1732566, 0.042672396)
 pixel_size = 0.01
 text = "BWD + L"
 
-[node name="prop_door4" parent="DefaultDoor" unique_id=1575201508 instance=ExtResource("19_4liik")]
+[node name="prop_door4" parent="DefaultDoor" unique_id=547423513 instance=ExtResource("19_4liik")]
 transform = Transform3D(3.2783544e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, 3.2783544e-07, 0.13029289, 4.7683716e-07, -0.8005047)
 
-[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door4" unique_id=1043621059]
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door4" unique_id=652692305]
 transform = Transform3D(0.25, 0, 3.5527137e-15, 0, 0.25, 0, -3.5527137e-15, 0, 0.25, -0.23500061, 1.1732568, 0.042672634)
 pixel_size = 0.01
 text = "BWD + R"
 
-[node name="prop_door5" parent="DefaultDoor" unique_id=144523259 instance=ExtResource("17_mioch")]
+[node name="prop_door5" parent="DefaultDoor" unique_id=2107255607 instance=ExtResource("17_mioch")]
 transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278474e-07, 0.045988083, 0, -2.6618576)
 
-[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door5" unique_id=1188759405]
+[node name="Label3D" type="Label3D" parent="DefaultDoor/prop_door5" unique_id=659751210]
 transform = Transform3D(0.25, 0, 3.5527137e-15, 0, 0.25, 0, -3.5527137e-15, 0, 0.25, -0.23500061, 1.1732568, 0.042672634)
 pixel_size = 0.01
 text = "FWD + R
 BLOCKED"
 
-[node name="Brace" type="RigidBody3D" parent="DefaultDoor" unique_id=281236297]
+[node name="Brace" type="RigidBody3D" parent="DefaultDoor" unique_id=294627981]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.2553463, 1.39543, -3.2580643)
 script = ExtResource("18_mrfur")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="DefaultDoor/Brace" unique_id=511950000]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DefaultDoor/Brace" unique_id=614871765]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.935, 0, 0, 0)
 mesh = SubResource("BoxMesh_i031v")
 surface_material_override/0 = SubResource("StandardMaterial3D_okxlq")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DefaultDoor/Brace" unique_id=594214741]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DefaultDoor/Brace" unique_id=1880280810]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.935, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_0nw5b")
 
-[node name="GrabbableComponent" parent="DefaultDoor/Brace" unique_id=1096990407 instance=ExtResource("19_et3pb")]
+[node name="GrabbableComponent" parent="DefaultDoor/Brace" unique_id=369447708 instance=ExtResource("19_et3pb")]
+
+[node name="DefaultLevers" type="Node3D" parent="." unique_id=1500003482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.718142, 0.56550074, 9.453719)
+
+[node name="DefaultLever" parent="DefaultLevers" unique_id=275642838 instance=ExtResource("20_4liik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4760189, 0, 0)
+
+[node name="LeverComponent" parent="DefaultLevers/DefaultLever/PivotPoint/LeverHandle" parent_id_path=PackedInt32Array(275642838, 272362578) index="2" unique_id=889196312 node_paths=PackedStringArray("nodes_to_affect")]
+rotation_range = Vector2(0, -65)
+nodes_to_affect = [NodePath("../../../../Spotlight")]
+
+[node name="Spotlight" parent="DefaultLevers" unique_id=478952517 instance=ExtResource("21_0nw5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4, 0.6)
+
+[node name="Node3D" parent="DefaultLevers/Spotlight" index="1" unique_id=1258477093]
+transform = Transform3D(1, 0, 0, 0, -0.40341765, -0.91501606, 0, 0.91501606, -0.40341765, 0, -0.918807, 0.2043562)
+
+[node name="SpotLight3D" parent="DefaultLevers/Spotlight/Node3D/Light" parent_id_path=PackedInt32Array(478952517, 908959593) index="0" unique_id=614000866]
+light_energy = 0.0
+
+[node name="DefaultLever2" parent="DefaultLevers" unique_id=881930528 instance=ExtResource("20_4liik")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.36759186, 1.5905583, 0)
+
+[node name="LeverComponent" parent="DefaultLevers/DefaultLever2/PivotPoint/LeverHandle" parent_id_path=PackedInt32Array(881930528, 272362578) index="2" unique_id=889196312 node_paths=PackedStringArray("nodes_to_affect")]
+rotation_range = Vector2(0, -65)
+nodes_to_affect = [NodePath("../../../../Spotlight2")]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="DefaultLevers/DefaultLever2" unique_id=812450560]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0069274902, -0.46540833, -0.6607833)
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_biqk5")
+
+[node name="Spotlight2" parent="DefaultLevers" unique_id=609213077 instance=ExtResource("21_0nw5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30999756, 4, 0.032045364)
+
+[node name="Node3D" parent="DefaultLevers/Spotlight2" index="1" unique_id=1258477093]
+transform = Transform3D(1, 0, 0, 0, -0.35228276, -0.93589365, 0, 0.93589365, -0.35228276, 0, -0.918807, 0.2043562)
+
+[node name="SpotLight3D" parent="DefaultLevers/Spotlight2/Node3D/Light" parent_id_path=PackedInt32Array(609213077, 908959593) index="0" unique_id=614000866]
+light_color = Color(0.9712431, 0, 0.28200018, 1)
+light_energy = 0.0
+
+[node name="DefaultLever3" parent="DefaultLevers" unique_id=1508613698 instance=ExtResource("20_4liik")]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -2.167591, 1.5905583, -1.5)
+
+[node name="LeverComponent" parent="DefaultLevers/DefaultLever3/PivotPoint/LeverHandle" parent_id_path=PackedInt32Array(1508613698, 272362578) index="2" unique_id=889196312 node_paths=PackedStringArray("nodes_to_affect")]
+rotation_range = Vector2(0, -65)
+nodes_to_affect = [NodePath("../../../../Spotlight3")]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="DefaultLevers/DefaultLever3" unique_id=42934933]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0069274902, -0.46540833, -0.6607833)
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_glq4r")
+
+[node name="Spotlight3" parent="DefaultLevers" unique_id=1579573661 instance=ExtResource("21_0nw5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3099976, 2, 2.0320454)
+
+[node name="Node3D" parent="DefaultLevers/Spotlight3" index="1" unique_id=1258477093]
+transform = Transform3D(1, 0, 0, 0, -0.9108783, -0.4126752, 0, 0.4126752, -0.9108783, 0, -0.918807, 0.2043562)
+
+[node name="SpotLight3D" parent="DefaultLevers/Spotlight3/Node3D/Light" parent_id_path=PackedInt32Array(1579573661, 908959593) index="0" unique_id=614000866]
+light_color = Color(0, 0.4584561, 0.8579743, 1)
+light_energy = 0.0
+
+[editable path="DefaultLevers/DefaultLever"]
+[editable path="DefaultLevers/Spotlight"]
+[editable path="DefaultLevers/DefaultLever2"]
+[editable path="DefaultLevers/Spotlight2"]
+[editable path="DefaultLevers/DefaultLever3"]
+[editable path="DefaultLevers/Spotlight3"]

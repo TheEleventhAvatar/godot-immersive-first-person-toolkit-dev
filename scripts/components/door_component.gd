@@ -3,9 +3,10 @@ extends AbstractInteractableComponent
 
 """
 DoorComponent: physics-driven door with hinge limits.
-- Works with Jolt Physics in Godot 4.6
-- Supports player hand pushes and objects
-- Enforces hinge limits without springing back
+- The door in genreal will follow to where the player is looking.
+-- Use primary to pull the door towards you, secondary to push it away from you.
+- Min/max rotation is defined the accompanying HingeJoint3D.
+- Will respond to physics object, such as a box being used to push it open.
 """
 
 #region Variables
@@ -26,8 +27,6 @@ var player_hand: Marker3D = null
 var global_offset: Vector3 = Vector3(0.0,0.0,0.0)
 #endregion
 
-var debug_marker: MeshInstance3D
-
 func _ready() -> void:
 	super()
 	
@@ -38,15 +37,13 @@ func _ready() -> void:
 	# Hinge joint must be set properly
 	assert(hinge_joint, "HingeJoint must be set on door.")
 	
-	call_deferred("_create_debug_marker")
-	
 ## Runs once, when the player FIRST clicks on an object to interact with
 func pre_interact() -> void:
 	super()
 
 ## Run every frame while the player is interacting with this object
-func interact() -> void:
-	super()
+func interact(delta: float) -> void:
+	super(delta)
 	
 	# If something else has determined this object should be interacted with, return.
 	if not can_interact:
@@ -55,8 +52,8 @@ func interact() -> void:
 	_handle_door_movement(false)
 	
 ## Alternate interaction using secondary button (push door away)
-func alt_interact() -> void:
-	super()
+func alt_interact(delta: float) -> void:
+	super(delta)
 	
 	# If something else has determined this object should be interacted with, return.
 	if not can_interact:
@@ -105,25 +102,9 @@ func _handle_door_movement(push: bool) -> void:
 
 	# Target position for door force
 	var target_pos: Vector3 = player_hand.global_transform.origin + global_offset
-
-	if debug_marker:
-		debug_marker.global_position = target_pos
-
+	
 	# Force toward target
 	var forceDirection: Vector3 = (target_pos - door_object.global_transform.origin).normalized()
 
 	# Apply force at door's center or optionally at offset for torque
 	door_object.apply_central_force(forceDirection * power)
-
-
-func _create_debug_marker() -> void:
-	debug_marker = MeshInstance3D.new()
-	debug_marker.mesh = BoxMesh.new()
-	debug_marker.scale = Vector3(0.1, 0.1, 0.1)  # small cube
-
-	var mat = StandardMaterial3D.new()
-	mat.albedo_color = Color.WHITE
-	debug_marker.material_override = mat
-
-	# Parent to the scene or to the door (better for relative positioning)
-	door_object.add_child(debug_marker)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7u3evqebv6ka"]
+
+[ext_resource type="Script" uid="uid://deykc53xghx" path="res://scripts/components/lever_component.gd" id="1_jxt8j"]
+
+[node name="LeverComponent" type="Node3D"]
+script = ExtResource("1_jxt8j")

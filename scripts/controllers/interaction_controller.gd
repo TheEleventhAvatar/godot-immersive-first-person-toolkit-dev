@@ -43,7 +43,6 @@ var potential_component: AbstractInteractableComponent
 func _physics_process(delta: float) -> void:
 	# If the player is currently interacting with an object 
 	if current_object != null:
-		
 		_handle_hand_scroll(delta)
 		
 		# Check distance from camera to interaction point; if too far, cancel interactione
@@ -54,17 +53,15 @@ func _physics_process(delta: float) -> void:
 		
 		# Perform appropriate interaction based on player input
 		if Input.is_action_pressed("secondary"):  # Secondary button triggers alternate interaction
-			current_component.alt_interact()
-			#current_object = null
+			current_component.alt_interact(delta)
 		elif Input.is_action_pressed("primary"): # Primary button holds/interacts continuously
-			current_component.interact()
+			current_component.interact(delta)
 		else:
 			current_component.post_interact() # No input so we finish interaction
 			current_object = null 
 	else:
 		# If not currently interacting, check for potential objects
 		potential_object = interaction_raycast.get_collider()
-		
 		if potential_object != null:
 			# Check if this object has an interaction component node. If yes, we can interact
 			potential_component = _find_interaction_component(potential_object)
@@ -96,7 +93,7 @@ func _physics_process(delta: float) -> void:
 					
 					if current_component is DoorComponent:
 						current_component.set_interaction_parameters(door_object_hand)
-						current_component.alt_interact()
+						current_component.alt_interact(delta)
 					 
 			else:
 				# If the object has no interactable component, clear current object

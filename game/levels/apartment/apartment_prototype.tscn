@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://b2vxv7xi2ixoi"]
+
+[ext_resource type="PackedScene" uid="uid://dfhayg443su8j" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://8pe6d0dupmmy" path="res://scenes/prefabs/default_door.tscn" id="2_door"]
+[ext_resource type="PackedScene" uid="uid://cebrmev7xeyei" path="res://scenes/prefabs/default_lever.tscn" id="3_lever"]
+[ext_resource type="PackedScene" uid="uid://crcjhfgpbh4em" path="res://scenes/prefabs/default_spotlight.tscn" id="4_spotlight"]
+[ext_resource type="PackedScene" uid="uid://bcr3qr8sdw8k4" path="res://scenes/prefabs/default_cube_1kg.tscn" id="5_cube"]
+[ext_resource type="Script" path="res://game/levels/apartment/apartment_prototype.gd" id="6_script"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.32, 0.58, 0.94, 1)
+sky_horizon_color = Color(0.42, 0.54, 0.67, 1)
+ground_bottom_color = Color(0.24, 0.33, 0.43, 1)
+ground_horizon_color = Color(0.42, 0.54, 0.67, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="ApartmentPrototype" type="Node3D"]
+script = ExtResource("6_script")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+light_energy = 0.6
+light_color = Color(1, 0.95, 0.85, 1)
+
+[node name="ApartmentGeometry" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(16.4, 0.2, 14.4)
+
+[node name="Wall_North" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7.1)
+use_collision = true
+size = Vector3(16.4, 3, 0.2)
+
+[node name="Wall_West" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 14.4)
+
+[node name="Wall_East" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 14.4)
+
+[node name="Wall_South_LeftOfEntrance" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 1.5, 7.1)
+use_collision = true
+size = Vector3(8.9, 3, 0.2)
+
+[node name="Wall_South_RightOfEntrance" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.5, 7.1)
+use_collision = true
+size = Vector3(8.9, 3, 0.2)
+
+[node name="Wall_BedroomDivider_Top" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.5, 1.9)
+use_collision = true
+size = Vector3(0.2, 3, 6.8)
+
+[node name="Wall_BedroomDivider_Bottom" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.5, -5.95)
+use_collision = true
+size = Vector3(0.2, 3, 1.1)
+
+[node name="Wall_BathroomDivider_Top" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.5, 1.9)
+use_collision = true
+size = Vector3(0.2, 3, 6.8)
+
+[node name="Wall_BathroomDivider_Bottom" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.5, -5.95)
+use_collision = true
+size = Vector3(0.2, 3, 1.1)
+
+[node name="Wall_BedroomSouthDivider" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05, 1.5, 1.1)
+use_collision = true
+size = Vector3(5.9, 3, 0.2)
+
+[node name="Wall_BathroomSouthDivider" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.05, 1.5, 1.1)
+use_collision = true
+size = Vector3(5.9, 3, 0.2)
+
+[node name="Wall_ClosetNorth" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 1.5, -5.1)
+use_collision = true
+size = Vector3(1.9, 3, 0.2)
+
+[node name="Wall_ClosetEast" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.5, -6.05)
+use_collision = true
+size = Vector3(0.2, 3, 1.9)
+
+[node name="Ceiling" type="CSGBox3D" parent="ApartmentGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+use_collision = true
+size = Vector3(16.4, 0.2, 14.4)
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="Door_Bedroom" parent="Doors" instance=ExtResource("2_door")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2, 0.5, -0.45)
+
+[node name="Door_Bathroom" parent="Doors" instance=ExtResource("2_door")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0.5, -0.45)
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="LeverGroup" type="Node3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 1.2, -2.5)
+
+[node name="DefaultLever" parent="Interactables/LeverGroup" instance=ExtResource("3_lever")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="Spotlight_Living" parent="Interactables/LeverGroup" instance=ExtResource("4_spotlight")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="SpotLight3D" parent="Interactables/LeverGroup/Spotlight_Living/Node3D/Light" index="0"]
+light_color = Color(1, 0.95, 0.7, 1)
+light_energy = 0.0
+spot_range = 8.0
+spot_angle = 40.0
+
+[node name="GrabbableCube" parent="Interactables" instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -4)
